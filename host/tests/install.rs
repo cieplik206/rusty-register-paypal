@@ -1,7 +1,11 @@
 //! The installed plugin in the host: off by default, then a simple product bought with each
 //! method through the storefront's checkout, on the host's migrated PostgreSQL database. PayPal
-//! is faked at the HTTP client.
+//! is faked at the HTTP client. The host installs no other payment package and the core ships no
+//! method, so with PayPal off checkout has nothing to offer.
 
+#[path = "../../tests/paypal/local_method.rs"]
+#[allow(dead_code)]
+mod local_method;
 #[path = "../../tests/paypal/mock.rs"]
 #[allow(dead_code)]
 mod mock;
@@ -10,11 +14,11 @@ mod mock;
 mod support;
 
 use laravel::testing::prelude::*;
-use rusty_register::models::sales::Order;
 use serde_json::json;
 
 use support::{
-    SMART_BUTTON, STANDARD, Shopper, assert_settled_once, order_with, path_of, paypal_envs, product, sell_in,
+    FOREIGN, SMART_BUTTON, STANDARD, Shopper, assert_nothing_to_pay_with, assert_settled_once, order_with, path_of,
+    paypal_envs, product, sell_in,
 };
 
 fn host(envs: Vec<(String, String)>) -> Application {
@@ -61,19 +65,14 @@ async fn the_installed_plugin_stays_out_of_checkout_until_enabled(app: Applicati
     let shopper = Shopper::new(&app);
 
     let listed = shopper.prepare(&product).await?;
-    assert!(!listed.iter().any(|code| code.starts_with("paypal")), "{listed:?}");
-    shopper.choose(STANDARD).await.assert_status(403);
-    shopper.choose(SMART_BUTTON).await.assert_status(403);
+    assert!(listed.is_empty(), "no method is offered: {listed:?}");
 
-    shopper.choose("cashondelivery").await.assert_ok();
-    let next = shopper.place_order().await?;
-    assert!(next.contains("/checkout/onepage/success"), "{next}");
-    let order = Order::query().first().await?.expect("the order is placed");
-    println!(
-        "EVIDENCE scenario=host-disabled order=#{} status={}",
-        order.increment_id,
-        order.status.unwrap_or_default()
-    );
+    let mut refused = vec![STANDARD, SMART_BUTTON];
+    refused.extend(FOREIGN);
+    assert_nothing_to_pay_with(&shopper, &refused).await?;
+    app.assert_database_count("orders", 0).await;
+    app.assert_database_count("paypal_payments", 0).await;
+    println!("EVIDENCE scenario=host-disabled methods=0 orders=0");
 
     Ok(())
 }

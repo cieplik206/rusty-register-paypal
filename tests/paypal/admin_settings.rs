@@ -82,13 +82,14 @@ async fn both_sections_are_declared_once_after_the_cores_own(_app: Application) 
     for key in SECTIONS {
         assert_eq!(keys.iter().filter(|existing| **existing == key).count(), 1, "{key}");
     }
-    for kept in [
-        "sales.payment_methods",
-        "sales.payment_methods.cashondelivery",
-        "sales.payment_methods.moneytransfer",
-        "general.general",
-    ] {
+    for kept in ["sales.payment_methods", "sales.carriers", "general.general"] {
         assert!(keys.contains(&kept), "the core's {kept} stays");
+    }
+    // The plugin's sections come after the core's own payment section.
+    let parent = keys.iter().position(|key| *key == "sales.payment_methods").unwrap();
+    for key in SECTIONS {
+        let at = keys.iter().position(|existing| *existing == key).unwrap();
+        assert!(at > parent, "{key} after the core's payment section");
     }
 
     // Booting again (another provider calling `install`) repeats nothing.
@@ -332,9 +333,40 @@ async fn a_method_switched_off_in_the_form_leaves_checkout(app: Application) -> 
 
     sell_in("EUR").await?;
     let product = product(&app, "10.00").await?;
-    let listed = Shopper::new(&app).prepare(&product).await?;
-    assert!(!listed.contains(&STANDARD.to_owned()), "{listed:?}");
-    assert!(listed.contains(&SMART_BUTTON.to_owned()), "{listed:?}");
+    let shopper = Shopper::new(&app);
+    let listed = shopper.prepare(&product).await?;
+    assert_eq!(listed, [SMART_BUTTON], "the core lists no method of its own");
+    shopper.choose(STANDARD).await.assert_status(403);
+
+    Ok(())
+}
+
+#[laravel::test(app = enabled)]
+async fn the_form_does_not_switch_off_the_shops_only_methods(app: Application) -> laravel::Result<()> {
+    // With no other payment package, PayPal's two methods are all the shop takes payment with.
+    let response = save(
+        &app,
+        "en",
+        "default",
+        json!({ "paypal_standard": { "active": 0 }, "paypal_smart_button": { "active": 0 } }),
+    )
+    .await?;
+    response.assert_redirect().assert_session_has(
+        "error",
+        translator::trans("admin::app.configuration.index.enable-at-least-one-payment", &[]),
+    );
+    assert!(rows("sales.payment_methods.paypal_standard.active").await?.is_empty());
+    assert!(
+        rows("sales.payment_methods.paypal_smart_button.active")
+            .await?
+            .is_empty()
+    );
+
+    sell_in("EUR").await?;
+    let product = product(&app, "10.00").await?;
+    let mut listed = Shopper::new(&app).prepare(&product).await?;
+    listed.sort();
+    assert_eq!(listed, [SMART_BUTTON, STANDARD]);
 
     Ok(())
 }

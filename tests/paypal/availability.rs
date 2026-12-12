@@ -1,14 +1,20 @@
 //! When checkout offers PayPal: off until enabled, each method on its own, never without an
 //! account, never in a currency PayPal or the shop does not take, never against an admin who
-//! switched it off, and with the methods registered under the core's codes.
+//! switched it off, and with the methods registered under the core's codes. The core ships no
+//! payment method, so what checkout lists is exactly what PayPal offers, unless a test installs
+//! its own method next to it.
 
 use laravel::testing::prelude::*;
+use rusty_register::models::sales::{Order, OrderPayment};
 use rusty_register::payment::gateways;
+use rusty_register_paypal::models::PaypalPayment;
 
+use crate::local_method::{LOCAL, LOCAL_TITLE};
 use crate::mock::{self, BUSINESS};
 use crate::support::{
-    SMART_BUTTON, STANDARD, Shopper, enabled, installed, order_of, order_with, pln_only, product, save_setting,
-    sell_in, smart_button_only, standard_only, stored_settings, unconfigured,
+    FOREIGN, SMART_BUTTON, STANDARD, Shopper, assert_nothing_to_pay_with, enabled, enabled_with_local_method,
+    installed, installed_with_local_method, order_of, order_with, pln_only, product, save_setting, sell_in,
+    smart_button_only, standard_only, stored_settings, unconfigured,
 };
 
 async fn listed<'a>(app: &'a Application, currency: &str) -> laravel::Result<(Shopper<'a>, Vec<String>)> {
@@ -20,20 +26,30 @@ async fn listed<'a>(app: &'a Application, currency: &str) -> laravel::Result<(Sh
     Ok((shopper, listed))
 }
 
+/// Checkout lists exactly `expected`; a PayPal method it does not list and a method of a package
+/// the shop does not have are refused; with nothing listed, no order is placed.
 async fn offers(app: &Application, currency: &str, expected: &[&str]) -> laravel::Result<()> {
     let (shopper, listed) = listed(app, currency).await?;
 
-    for code in [STANDARD, SMART_BUTTON] {
-        let offered = listed.contains(&code.to_owned());
-        assert_eq!(offered, expected.contains(&code), "{code} in {listed:?}");
-        if !offered {
+    let mut sorted = listed.clone();
+    sorted.sort();
+    let mut wanted: Vec<String> = expected.iter().map(|code| (*code).to_owned()).collect();
+    wanted.sort();
+    assert_eq!(sorted, wanted, "checkout lists exactly these");
+
+    let mut refused: Vec<&str> = [STANDARD, SMART_BUTTON]
+        .into_iter()
+        .filter(|code| !expected.contains(code))
+        .collect();
+    refused.extend(FOREIGN);
+
+    if expected.is_empty() {
+        assert_nothing_to_pay_with(&shopper, &refused).await?;
+    } else {
+        for code in refused {
             shopper.choose(code).await.assert_status(403);
         }
     }
-    assert!(
-        listed.contains(&"cashondelivery".to_owned()),
-        "the core's own methods stay: {listed:?}"
-    );
 
     Ok(())
 }
@@ -171,6 +187,49 @@ async fn an_order_placed_twice_keeps_one_payment(app: Application) -> laravel::R
         smart.checkout_redirect(&order).await.is_err(),
         "an order keeps the PayPal method it was placed with"
     );
+
+    Ok(())
+}
+
+#[laravel::test(app = installed_with_local_method)]
+async fn a_disabled_plugin_leaves_the_shops_other_method_alone(app: Application) -> laravel::Result<()> {
+    offers(&app, "EUR", &[LOCAL]).await
+}
+
+#[laravel::test(app = enabled_with_local_method)]
+async fn paypal_is_offered_next_to_the_shops_other_method(app: Application) -> laravel::Result<()> {
+    let (_paypal, _http) = mock::paypal();
+    offers(&app, "EUR", &[STANDARD, SMART_BUTTON, LOCAL]).await?;
+
+    // An order of the other method is no business of the plugin's.
+    sell_in("EUR").await?;
+    let product = product(&app, "12.00").await?;
+    let shopper = Shopper::new(&app);
+    shopper.prepare(&product).await?;
+    shopper.choose(LOCAL).await.assert_ok();
+    let next = shopper.place_order().await?;
+    assert!(next.contains("/checkout/onepage/success"), "{next}");
+
+    let order = Order::query()
+        .order_by(Order::id.desc())
+        .first()
+        .await?
+        .expect("the order is placed");
+    let payment = OrderPayment::query()
+        .filter(OrderPayment::order_id.eq(order.id))
+        .first()
+        .await?
+        .expect("the order's payment");
+    assert_eq!(payment.method, LOCAL);
+    assert_eq!(payment.method_title.as_deref(), Some(LOCAL_TITLE));
+    assert!(
+        PaypalPayment::query().get().await?.is_empty(),
+        "no PayPal payment for another method's order"
+    );
+
+    // PayPal still pays its own orders in the same shop.
+    let (_, _, paid_with, _) = order_with(&app, &product, STANDARD).await?;
+    assert_ne!(paid_with.id, order.id);
 
     Ok(())
 }

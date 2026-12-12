@@ -2,6 +2,7 @@
 //! client (`mock`): no request leaves the test. Every order goes through the storefront's own
 //! checkout, which places it once and hands it to the plugin.
 
+mod local_method;
 mod mock;
 mod support;
 

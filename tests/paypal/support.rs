@@ -15,15 +15,20 @@ use rusty_register::models::product::Product;
 use rusty_register::models::sales::{Invoice, Order, OrderTransaction};
 use rusty_register::models::user::Admin;
 use rusty_register::support::routes;
+use rusty_register::support::translator::trans;
 use rusty_register_paypal::PaypalServiceProvider;
 use rusty_register_paypal::models::{PaypalNotification, PaypalPayment};
 use serde_json::{Value, json};
 
+use crate::local_method::LocalMethodProvider;
 use crate::mock::{BUSINESS, CLIENT_ID, CLIENT_SECRET};
 
 pub const STANDARD: &str = "paypal_standard";
 pub const SMART_BUTTON: &str = "paypal_smart_button";
 pub const MERCHANT: &str = "SHOPMERCHANT";
+
+/// Codes of payment methods whose packages no test installs: the core ships none of them.
+pub const FOREIGN: [&str; 3] = ["cashondelivery", "moneytransfer", "stripe"];
 
 /// Both methods enabled and configured for PayPal's sandbox, with `envs` over them.
 pub fn paypal_envs(envs: &[(&str, &str)]) -> Vec<(String, String)> {
@@ -46,11 +51,21 @@ pub fn paypal_envs(envs: &[(&str, &str)]) -> Vec<(String, String)> {
 }
 
 pub fn storefront(envs: &[(&str, &str)]) -> Application {
+    shop(paypal_envs(envs), false)
+}
+
+/// The core with this plugin and, when `local_method`, the tests' own [`LocalMethod`] next to it.
+///
+/// [`LocalMethod`]: crate::local_method::LocalMethod
+pub fn shop(envs: Vec<(String, String)>, local_method: bool) -> Application {
     rusty_register::testing::configure()
         .with_providers(|providers| {
             providers.add(PaypalServiceProvider);
+            if local_method {
+                providers.add(LocalMethodProvider);
+            }
         })
-        .with_envs(paypal_envs(envs))
+        .with_envs(envs)
         .create()
 }
 
@@ -59,18 +74,28 @@ pub fn enabled() -> Application {
     storefront(&[])
 }
 
-/// Installed, nothing enabled: the plugin's defaults.
+/// The account and REST app, without enabling either method.
+fn account_only() -> Vec<(String, String)> {
+    vec![
+        ("PAYPAL_STANDARD_BUSINESS_ACCOUNT".to_owned(), BUSINESS.to_owned()),
+        ("PAYPAL_CLIENT_ID".to_owned(), CLIENT_ID.to_owned()),
+        ("PAYPAL_CLIENT_SECRET".to_owned(), CLIENT_SECRET.to_owned()),
+    ]
+}
+
+/// Installed, nothing enabled: the plugin's defaults. No other payment package is installed.
 pub fn installed() -> Application {
-    rusty_register::testing::configure()
-        .with_providers(|providers| {
-            providers.add(PaypalServiceProvider);
-        })
-        .with_envs(vec![
-            ("PAYPAL_STANDARD_BUSINESS_ACCOUNT".to_owned(), BUSINESS.to_owned()),
-            ("PAYPAL_CLIENT_ID".to_owned(), CLIENT_ID.to_owned()),
-            ("PAYPAL_CLIENT_SECRET".to_owned(), CLIENT_SECRET.to_owned()),
-        ])
-        .create()
+    shop(account_only(), false)
+}
+
+/// Installed, nothing enabled, next to the tests' own method.
+pub fn installed_with_local_method() -> Application {
+    shop(account_only(), true)
+}
+
+/// Both methods enabled and configured, next to the tests' own method.
+pub fn enabled_with_local_method() -> Application {
+    shop(paypal_envs(&[]), true)
 }
 
 /// Enabled, without an account or REST app.
@@ -112,9 +137,10 @@ pub fn stored_settings() -> Application {
     ])
 }
 
-/// Also answering at the core's former IPN address.
+/// Also answering at the core's former IPN address; the tests' own method places the order
+/// that stands in for one of the core's former built-in PayPal.
 pub fn legacy_ipn() -> Application {
-    storefront(&[("PAYPAL_STANDARD_LEGACY_IPN_ROUTE", "true")])
+    shop(paypal_envs(&[("PAYPAL_STANDARD_LEGACY_IPN_ROUTE", "true")]), true)
 }
 
 /// The default channel sells in `code`, created when the store does not have it yet.
@@ -356,6 +382,31 @@ impl<'a> Shopper<'a> {
             .post_json(&routes::url("shop.checkout.onepage.orders.store", vec![])?, json!({}))
             .await)
     }
+}
+
+/// The shopper has nothing to pay with: each of `refused` is refused when chosen, and placing the
+/// order is refused for want of a method, with no order and no PayPal payment created.
+pub async fn assert_nothing_to_pay_with(shopper: &Shopper<'_>, refused: &[&str]) -> laravel::Result<()> {
+    let orders = Order::query().get().await?.len();
+    let payments = PaypalPayment::query().get().await?.len();
+
+    for code in refused {
+        shopper.choose(code).await.assert_status(403);
+    }
+    shopper
+        .place_order_response()
+        .await?
+        .assert_status(500)
+        .assert_json_path("message", trans("shop::app.checkout.cart.specify-payment-method", &[]));
+
+    assert_eq!(Order::query().get().await?.len(), orders, "no order is placed");
+    assert_eq!(
+        PaypalPayment::query().get().await?.len(),
+        payments,
+        "no PayPal payment is opened"
+    );
+
+    Ok(())
 }
 
 /// The path of a URL, without the scheme, host and query.

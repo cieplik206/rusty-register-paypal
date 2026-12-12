@@ -10,6 +10,7 @@ use rusty_register::models::sales::{Order, OrderComment, OrderPayment};
 use rusty_register::support::routes::urlencode;
 use rusty_register_paypal::models::PaypalPayment;
 
+use crate::local_method::LOCAL;
 use crate::mock::{self, BUSINESS, Paypal};
 use crate::support::{
     STANDARD, Shopper, assert_settled_once, assert_unpaid, enabled, legacy_ipn, notifications_of, order_with, path_of,
@@ -454,18 +455,31 @@ async fn a_canceled_order_paid_later_is_flagged_not_reopened(app: Application) -
 }
 
 /// An order the core's built-in PayPal Standard placed before the plugin: no payment of the
-/// plugin, the cart id as `invoice`.
+/// plugin, the cart id as `invoice`. The core no longer has that method, so the tests' own method
+/// places a real order (items, totals and cart) and the history is then written as the built-in
+/// PayPal Standard left it: its code and title on the order's payment, the order awaiting
+/// payment.
 async fn legacy_order(app: &Application) -> laravel::Result<Order> {
     sell_in("EUR").await?;
     let product = product(app, "20.00").await?;
     let shopper = Shopper::new(app);
-    shopper.prepare(&product).await?;
-    shopper.choose("cashondelivery").await.assert_ok();
+    let listed = shopper.prepare(&product).await?;
+    assert!(listed.contains(&LOCAL.to_owned()), "{listed:?}");
+    shopper.choose(LOCAL).await.assert_ok();
     shopper.place_order().await?;
 
     let order = Order::query().order_by(Order::id.desc()).first().await?.unwrap();
+    assert!(
+        PaypalPayment::query()
+            .filter(PaypalPayment::order_id.eq(i32::try_from(order.id).unwrap()))
+            .first()
+            .await?
+            .is_none(),
+        "the plugin has no payment for the order"
+    );
     update!(OrderPayment::query().filter(OrderPayment::order_id.eq(order.id)) {
         method: STANDARD.to_owned(),
+        method_title: Some("PayPal Standard".to_owned()),
     })
     .await?;
     update!(Order::query().filter(Order::id.eq(order.id)) {
