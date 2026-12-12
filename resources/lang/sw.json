@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "PayPal Standard",
+    "description": "PayPal Standard"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "Inaonekana kuna tatizo la usanidi wa njia ya malipo ya PayPal. Tafadhali wasiliana na mmiliki wa duka kwa msaada.",
+    "payment-not-confirmed": "Hatukuweza kuthibitisha malipo yako ya PayPal, kwa hiyo hakuna oda iliyowekwa. Tafadhali jaribu tena.",
+    "something-went-wrong": "Kumetokea hitilafu katika njia ya malipo ya PayPal. Tafadhali wasiliana na mmiliki wa duka kwa msaada.",
+    "payment-cancelled": "Malipo ya PayPal yameghairiwa."
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "PayPal Smart Button: Inarahisisha malipo ya mtandaoni kwa vitufe vinavyoweza kubadilishwa kwa miamala salama, yenye njia nyingi kwenye tovuti na programu.",
+    "standard-section": "PayPal Standard",
+    "standard-section-info": "PayPal Standard ni chaguo la msingi la malipo la PayPal kwa biashara za mtandaoni, linalowawezesha wateja kulipa kwa akaunti zao za PayPal au kadi ya mkopo/kadi ya benki.",
+    "business-account": "Akaunti ya Biashara",
+    "client-id-info": "Tumia \"sb\" kwa majaribio.",
+    "client-secret-info": "Weka ufunguo wako wa siri hapa"
+  }
+}

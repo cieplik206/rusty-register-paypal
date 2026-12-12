@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "باي بال القياسي",
+    "description": "باي بال القياسي"
+  },
+  "paypal_smart_button": {
+    "title": "باي بال",
+    "description": "باي بال"
+  },
+  "errors": {
+    "invalid-configs": "يبدو أن هناك مشكلة في إعدادات طريقة الدفع عبر PayPal. يرجى الاتصال بصاحب المتجر للحصول على المساعدة.",
+    "payment-not-confirmed": "لم نتمكن من تأكيد عملية الدفع عبر PayPal، لذلك لم يتم إنشاء أي طلب. يرجى المحاولة مرة أخرى.",
+    "something-went-wrong": "حدث خطأ ما في طريقة الدفع عبر PayPal. يرجى الاتصال بصاحب المتجر للحصول على المساعدة.",
+    "payment-cancelled": "تم إلغاء الدفع باي بال."
+  },
+  "admin": {
+    "smart-button-section": "باي بال",
+    "smart-button-section-info": "عرض أزرار PayPal عند إتمام الشراء ليتمكن العملاء من الدفع عبر PayPal أو ببطاقة.",
+    "standard-section": "باي بال القياسي",
+    "standard-section-info": "توجيه العملاء إلى PayPal للدفع بحسابهم على PayPal أو ببطاقة.",
+    "business-account": "حساب تجاري",
+    "client-id-info": "معرّف العميل لتطبيق PayPal الخاص بك. استخدم معرّف تطبيق الاختبار ما دام وضع Sandbox مفعّلاً.",
+    "client-secret-info": "سر العميل لتطبيق PayPal الخاص بك."
+  }
+}

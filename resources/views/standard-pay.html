@@ -1,0 +1,20 @@
+{% extends "paypal::layout" %}
+{% block content %}
+    {% if message %}
+    <p class="paypal-message" role="alert" data-paypal-message>{{ message }}</p>
+    {% else %}
+    <p>{{ lang["page.redirecting"] }}</p>
+    {% endif %}
+
+    <form action="{{ action }}" method="POST" id="paypal-standard-form" data-paypal-standard-form{% if auto_submit %} data-auto-submit{% endif %}>
+        {% for field in fields %}
+        <input type="hidden" name="{{ field[0] }}" value="{{ field[1] }}">
+        {% endfor %}
+        <button type="submit" class="paypal-button">{% if message %}{{ lang["page.pay-again"] }}{% else %}{{ lang["page.go-to-paypal"] }}{% endif %}</button>
+    </form>
+
+    <p><a href="{{ shop_url }}">{{ lang["page.back-to-shop"] }}</a></p>
+{% endblock %}
+{% block scripts %}
+    <script src="{{ vendor_asset('paypal', 'standard.js') }}" defer></script>
+{% endblock %}

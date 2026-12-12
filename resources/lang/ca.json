@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "PayPal estàndard",
+    "description": "PayPal estàndard"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "Sembla que hi ha un problema de configuració amb el mètode de pagament PayPal. Si us plau, contacteu amb el propietari de la botiga per obtenir ajuda.",
+    "payment-not-confirmed": "No hem pogut confirmar el vostre pagament de PayPal, per la qual cosa no s'ha realitzat cap comanda. Torneu-ho a provar.",
+    "something-went-wrong": "Hi ha hagut un problema amb el mètode de pagament PayPal. Si us plau, contacteu amb el propietari de la botiga per obtenir ajuda.",
+    "payment-cancelled": "El pagament de Paypal ha estat cancel·lat."
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "Mostra els botons de PayPal en finalitzar la compra perquè els clients paguin amb PayPal o amb targeta.",
+    "standard-section": "PayPal estàndard",
+    "standard-section-info": "Envia els clients a PayPal per pagar amb el seu compte de PayPal o amb targeta.",
+    "business-account": "Compte d'empresa",
+    "client-id-info": "L'identificador de client de la vostra aplicació de PayPal. Feu servir el de l'aplicació de sandbox mentre Sandbox estigui actiu.",
+    "client-secret-info": "El secret de client de la vostra aplicació de PayPal."
+  }
+}

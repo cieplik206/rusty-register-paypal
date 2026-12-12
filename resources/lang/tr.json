@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "PayPal Standart",
+    "description": "PayPal Standart"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "PayPal ödeme yöntemiyle ilgili bir yapılandırma sorunu var gibi görünüyor. Yardım için lütfen mağaza sahibiyle iletişime geçin.",
+    "payment-not-confirmed": "PayPal ödemenizi doğrulayamadık, bu nedenle sipariş oluşturulmadı. Lütfen tekrar deneyin.",
+    "something-went-wrong": "PayPal ödeme yöntemiyle ilgili bir hata oluştu. Yardım için lütfen mağaza sahibiyle iletişime geçin.",
+    "payment-cancelled": "Ödeme iptal edildi."
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "Müşterilerin PayPal veya kartla ödeyebilmesi için ödeme adımında PayPal düğmelerini gösterin.",
+    "standard-section": "PayPal Standart",
+    "standard-section-info": "Müşterileri PayPal hesabıyla veya kartla ödeme yapmaları için PayPal'a yönlendirin.",
+    "business-account": "İş Hesabı",
+    "client-id-info": "PayPal uygulamanızın istemci kimliği. Sandbox açıkken sandbox uygulamasının istemci kimliğini kullanın.",
+    "client-secret-info": "PayPal uygulamanızın istemci gizli anahtarı."
+  }
+}

@@ -1,0 +1,14 @@
+{% extends "paypal::layout" %}
+{% block content %}
+    {% if not available %}
+    <p class="paypal-message" role="alert" data-paypal-unavailable>{{ lang["page.unavailable"] }}</p>
+    {% else %}
+    {% if pending %}
+    <p class="paypal-message" role="status" data-paypal-pending>{{ lang["page.waiting"] }}</p>
+    {% endif %}
+    <p>{{ lang["page.smart-button-hint"] }}</p>
+    {% include "paypal::smart-button-embed" %}
+    {% endif %}
+
+    <p><a href="{{ shop_url }}">{{ lang["page.back-to-shop"] }}</a></p>
+{% endblock %}

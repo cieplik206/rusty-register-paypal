@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "PayPal Standard",
+    "description": "PayPal Standard"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "Схоже, виникла проблема з налаштуванням способу оплати PayPal. Будь ласка, зверніться до власника магазину за допомогою.",
+    "payment-not-confirmed": "Не вдалося підтвердити ваш платіж PayPal, тому замовлення не було створено. Будь ласка, спробуйте ще раз.",
+    "something-went-wrong": "Сталася помилка зі способом оплати PayPal. Будь ласка, зверніться до власника магазину за допомогою.",
+    "payment-cancelled": "Платіж Paypal скасовано."
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "Показувати кнопки PayPal під час оформлення, щоб клієнти платили через PayPal або карткою.",
+    "standard-section": "PayPal Standard",
+    "standard-section-info": "Перенаправляти клієнтів до PayPal для оплати рахунком PayPal або карткою.",
+    "business-account": "Бізнес-акаунт",
+    "client-id-info": "Ідентифікатор клієнта вашого застосунку PayPal. Поки увімкнено режим Sandbox, використовуйте ідентифікатор тестового застосунку.",
+    "client-secret-info": "Секрет клієнта вашого застосунку PayPal."
+  }
+}

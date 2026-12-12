@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "پی پال استاندارد",
+    "description": "پی پال استاندارد"
+  },
+  "paypal_smart_button": {
+    "title": "پی پال",
+    "description": "پی پال"
+  },
+  "errors": {
+    "invalid-configs": "به نظر می‌رسد مشکلی در تنظیمات روش پرداخت PayPal وجود دارد. لطفاً برای راهنمایی با صاحب فروشگاه تماس بگیرید.",
+    "payment-not-confirmed": "ما نتوانستیم پرداخت PayPal شما را تأیید کنیم، بنابراین هیچ سفارشی ثبت نشد. لطفاً دوباره تلاش کنید.",
+    "something-went-wrong": "مشکلی در روش پرداخت PayPal پیش آمده است. لطفاً برای راهنمایی با صاحب فروشگاه تماس بگیرید.",
+    "payment-cancelled": "پرداخت پی پال لغو شده است."
+  },
+  "admin": {
+    "smart-button-section": "پی پال",
+    "smart-button-section-info": "دکمه‌های PayPal را هنگام تسویه نمایش دهید تا مشتریان با PayPal یا کارت بپردازند.",
+    "standard-section": "پی پال استاندارد",
+    "standard-section-info": "مشتریان را به PayPal بفرستید تا با حساب PayPal یا کارت بپردازند.",
+    "business-account": "حساب تجاری",
+    "client-id-info": "شناسهٔ کلاینت برنامهٔ PayPal شما. تا زمانی که Sandbox روشن است، شناسهٔ برنامهٔ آزمایشی را به کار ببرید.",
+    "client-secret-info": "کلید محرمانهٔ کلاینت برنامهٔ PayPal شما."
+  }
+}

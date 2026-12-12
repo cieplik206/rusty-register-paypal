@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "पेपाल मानक",
+    "description": "पेपाल मानक"
+  },
+  "paypal_smart_button": {
+    "title": "पेपाल",
+    "description": "पेपाल"
+  },
+  "errors": {
+    "invalid-configs": "ऐसा लगता है कि PayPal भुगतान विधि की कॉन्फ़िगरेशन में समस्या है। कृपया सहायता के लिए स्टोर के मालिक से संपर्क करें।",
+    "payment-not-confirmed": "हम आपका PayPal भुगतान सत्यापित नहीं कर सके, इसलिए कोई ऑर्डर नहीं दिया गया। कृपया पुनः प्रयास करें।",
+    "something-went-wrong": "PayPal भुगतान विधि में कुछ गलत हो गया। कृपया सहायता के लिए स्टोर के मालिक से संपर्क करें।",
+    "payment-cancelled": "पेपैल भुगतान रद्द कर दिया गया है."
+  },
+  "admin": {
+    "smart-button-section": "पेपाल",
+    "smart-button-section-info": "चेकआउट पर PayPal के बटन दिखाएँ ताकि ग्राहक PayPal या कार्ड से भुगतान कर सकें।",
+    "standard-section": "पेपाल मानक",
+    "standard-section-info": "ग्राहकों को PayPal पर भेजें ताकि वे अपने PayPal खाते या कार्ड से भुगतान करें।",
+    "business-account": "व्यापार खाता",
+    "client-id-info": "आपके PayPal ऐप की क्लाइंट आईडी। सैंडबॉक्स चालू रहने तक सैंडबॉक्स ऐप की क्लाइंट आईडी का उपयोग करें।",
+    "client-secret-info": "आपके PayPal ऐप का क्लाइंट सीक्रेट।"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "PayPal ප්‍රමිතිය",
+    "description": "PayPal ප්‍රමිතිය"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "PayPal ගෙවීම් ක්‍රමය සඳහා පිහිටුම් ගැටලුවක් පවතී මෙන් පෙනේ. කරුණාකර මාලිකා ලගට සහය සඳහා අමතන්න.",
+    "payment-not-confirmed": "ඔබගේ PayPal ගෙවීම තහවුරු කළ නොහැකි විය, එබැවින් ඇණවුමක් ලබා දී නොමැත. කරුණාකර නැවත උත්සාහ කරන්න.",
+    "something-went-wrong": "PayPal ගෙවීම් ක්‍රමය සමඟ යමක් වැරදි ඇත. කරුණාකර මාලිකා ලගට සහය සඳහා අමතන්න.",
+    "payment-cancelled": "Paypal ගෙවීම අවලංගු කර ඇත."
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "පාරිභෝගිකයන්ට PayPal හෝ කාඩ්පතකින් ගෙවිය හැකි වන පරිදි ගෙවීම් අවස්ථාවේ PayPal බොත්තම් පෙන්වන්න.",
+    "standard-section": "PayPal ප්‍රමිතිය",
+    "standard-section-info": "පාරිභෝගිකයන් PayPal වෙත යොමු කර ඔවුන්ගේ PayPal ගිණුමෙන් හෝ කාඩ්පතකින් ගෙවීමට සලස්වන්න.",
+    "business-account": "වෙළඳ ගිණුම",
+    "client-id-info": "ඔබේ PayPal යෙදුමේ සේවාදායක හැඳුනුම. Sandbox සක්‍රීය අතරතුර sandbox යෙදුමේ සේවාදායක හැඳුනුම භාවිත කරන්න.",
+    "client-secret-info": "ඔබේ PayPal යෙදුමේ සේවාදායක රහස."
+  }
+}

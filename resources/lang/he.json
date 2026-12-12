@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "PayPal Standard",
+    "description": "PayPal Standard"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "נראה שיש בעיה בהגדרות שיטת התשלום של PayPal. אנא פנה לבעל החנות לקבלת עזרה.",
+    "payment-not-confirmed": "לא הצלחנו לאמת את התשלום שלך ב-PayPal, ולכן לא בוצעה הזמנה. אנא נסה שוב.",
+    "something-went-wrong": "משהו השתבש בשיטת התשלום של PayPal. אנא פנה לבעל החנות לקבלת עזרה.",
+    "payment-cancelled": "התשלום בפייפאל בוטל."
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "הצג את כפתורי PayPal בעת התשלום כדי שלקוחות יוכלו לשלם ב-PayPal או בכרטיס.",
+    "standard-section": "PayPal Standard",
+    "standard-section-info": "הפנה לקוחות ל-PayPal לתשלום בחשבון ה-PayPal שלהם או בכרטיס.",
+    "business-account": "חשבון עסקי",
+    "client-id-info": "מזהה הלקוח של יישום ה-PayPal שלך. השתמש במזהה של יישום ה-Sandbox כל עוד מצב Sandbox פעיל.",
+    "client-secret-info": "סוד הלקוח של יישום ה-PayPal שלך."
+  }
+}

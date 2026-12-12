@@ -1,0 +1,13 @@
+{% extends "paypal::layout" %}
+{% block head %}
+    <meta http-equiv="refresh" content="5;url={{ check_url }}">
+{% endblock %}
+{% block content %}
+    <h2>{{ lang["page.waiting-title"] }}</h2>
+    <p data-paypal-waiting>{{ lang["page.waiting"] }}</p>
+    <p class="paypal-actions">
+        <a class="paypal-button" href="{{ check_url }}">{{ lang["page.check-again"] }}</a>
+        <a href="{{ continue_url }}" data-paypal-continue>{{ lang["page.continue"] }}</a>
+    </p>
+    <p><a href="{{ pay_url }}">{{ lang["page.pay-again"] }}</a></p>
+{% endblock %}

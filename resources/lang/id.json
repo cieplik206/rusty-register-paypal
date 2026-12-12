@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "PayPal Standard",
+    "description": "PayPal Standard"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "Tampaknya ada masalah konfigurasi dengan metode pembayaran PayPal. Silakan hubungi pemilik toko untuk bantuan.",
+    "payment-not-confirmed": "Kami tidak dapat mengonfirmasi pembayaran PayPal Anda, sehingga tidak ada pesanan yang dibuat. Silakan coba lagi.",
+    "something-went-wrong": "Terjadi kesalahan dengan metode pembayaran PayPal. Silakan hubungi pemilik toko untuk bantuan.",
+    "payment-cancelled": "Pembayaran melalui PayPal dibatalkan."
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "Tampilkan tombol PayPal saat checkout agar pelanggan dapat membayar dengan PayPal atau kartu.",
+    "standard-section": "PayPal Standard",
+    "standard-section-info": "Arahkan pelanggan ke PayPal untuk membayar dengan akun PayPal atau kartu.",
+    "business-account": "Akun Bisnis",
+    "client-id-info": "ID klien aplikasi PayPal Anda. Gunakan ID klien aplikasi sandbox selama Sandbox aktif.",
+    "client-secret-info": "Rahasia klien aplikasi PayPal Anda."
+  }
+}

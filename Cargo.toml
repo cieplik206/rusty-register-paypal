@@ -1,0 +1,52 @@
+[package]
+name = "rusty-register-paypal"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "PayPal for Rusty Register: PayPal Standard (redirect settled by IPN) and the PayPal Smart Button (Orders v2), as two independently enabled checkout methods."
+license = "MIT"
+repository = "https://github.com/cieplik206/rusty-register-paypal"
+documentation = "https://docs.rs/rusty-register-paypal"
+readme = "README.md"
+keywords = ["paypal", "payments", "ecommerce", "rusty-register", "laravel"]
+categories = ["web-programming", "finance"]
+include = [
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/build.rs",
+    "/README.md",
+    "/LICENSE",
+    "/LICENSE-BAGISTO.md",
+    "/NOTICE.md",
+    "/src/**",
+    "/database/**",
+    "/resources/**",
+    "/public/**",
+    "/examples/**",
+]
+
+[workspace]
+members = ["."]
+exclude = ["host"]
+
+[dependencies]
+# The storefront core with its payment gateway registry (`rusty_register::payment::gateways`).
+rusty-register = { version = "0.1.0", git = "https://github.com/cieplik206/rusty-register.git", branch = "main" }
+laravel-rust = { version = "0.3", default-features = false, features = ["database-postgres"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+hex = "0.4"
+thiserror = "2"
+tracing = "0.1"
+
+[dev-dependencies]
+base64 = "0.23"
+laravel-rust = { version = "0.3", default-features = false, features = ["database-postgres", "minijinja"] }
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

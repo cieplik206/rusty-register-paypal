@@ -1,0 +1,23 @@
+{#
+    PayPal's buttons for one payment, or for checkout. Works in any page, inside or outside a Vue
+    application (`v-pre` keeps Vue away from PayPal's frames). Give it either:
+      pay_url          the payment page checkout redirected to (`/paypal/smart-button/pay/{reference}`), or
+      place_order_url  the core's place order endpoint, called when the shopper clicks the button,
+    and sdk_url, or config_url (`/paypal/smart-button/config`) to read it for the visitor's cart.
+#}
+<div v-pre
+     class="paypal-smart-button"
+     data-paypal-smart-button
+     {% if pay_url %}data-pay-url="{{ pay_url }}"{% endif %}
+     {% if place_order_url %}data-place-order-url="{{ place_order_url }}"{% endif %}
+     {% if sdk_url %}data-sdk-url="{{ sdk_url }}"{% endif %}
+     {% if config_url %}data-config-url="{{ config_url }}"{% endif %}
+     data-csrf-token="{{ csrf_token() }}"
+     data-message-error="{{ lang['errors.something-went-wrong'] if lang else '' }}"
+     data-message-declined="{{ lang['page.declined'] if lang else '' }}"
+     data-message-processing="{{ lang['page.processing'] if lang else '' }}">
+    <div class="paypal-smart-button__buttons" data-paypal-buttons></div>
+    <p class="paypal-smart-button__status" role="status" aria-live="polite" data-paypal-status></p>
+    <noscript>{{ lang['page.noscript'] if lang else 'JavaScript is required.' }}</noscript>
+</div>
+<script src="{{ vendor_asset('paypal', 'smart-button.js') }}" defer></script>

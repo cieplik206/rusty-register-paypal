@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "标准 PayPal",
+    "description": "标准 PayPal"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "PayPal支付方式的配置似乎存在问题。请联系店主以获取帮助。",
+    "payment-not-confirmed": "我们无法确认您的 PayPal 付款，因此未创建订单。请重试。",
+    "something-went-wrong": "PayPal支付方式出现问题。请联系店主以获取帮助。",
+    "payment-cancelled": "Paypal付款已被取消。"
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "在结账时显示 PayPal 按钮，让客户使用 PayPal 或银行卡支付。",
+    "standard-section": "标准 PayPal",
+    "standard-section-info": "将客户跳转到 PayPal，使用 PayPal 账户或银行卡支付。",
+    "business-account": "商业账户",
+    "client-id-info": "您 PayPal 应用的客户端 ID。开启沙盒时请使用沙盒应用的客户端 ID。",
+    "client-secret-info": "您 PayPal 应用的客户端密钥。"
+  }
+}

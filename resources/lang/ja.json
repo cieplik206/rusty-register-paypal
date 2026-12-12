@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "PayPal Standard",
+    "description": "PayPal Standard"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "PayPal決済方法の設定に問題があるようです。サポートについては店舗オーナーにお問い合わせください。",
+    "payment-not-confirmed": "PayPal のお支払いを確認できなかったため、注文は作成されませんでした。もう一度お試しください。",
+    "something-went-wrong": "PayPal決済方法に問題が発生しました。サポートについては店舗オーナーにお問い合わせください。",
+    "payment-cancelled": "PayPalの支払いがキャンセルされました。"
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "チェックアウトにPayPalのボタンを表示し、PayPalまたはカードで支払えるようにします。",
+    "standard-section": "PayPal Standard",
+    "standard-section-info": "顧客をPayPalに移動させ、PayPalアカウントまたはカードで支払わせます。",
+    "business-account": "ビジネスアカウント",
+    "client-id-info": "PayPalアプリのクライアントID。サンドボックスが有効な間はサンドボックスアプリのクライアントIDを使用してください。",
+    "client-secret-info": "PayPalアプリのクライアントシークレット。"
+  }
+}

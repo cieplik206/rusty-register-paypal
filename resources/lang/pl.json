@@ -1,0 +1,54 @@
+{
+  "paypal_standard": {
+    "title": "PayPal Standard",
+    "description": "PayPal Standard"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "Wygląda na to, że wystąpił problem z konfiguracją metody płatności PayPal. Skontaktuj się z właścicielem sklepu, aby uzyskać pomoc.",
+    "payment-not-confirmed": "Nie udało się potwierdzić Twojej płatności PayPal, więc zamówienie nie zostało złożone. Spróbuj ponownie.",
+    "something-went-wrong": "Coś poszło nie tak z metodą płatności PayPal. Skontaktuj się z właścicielem sklepu, aby uzyskać pomoc.",
+    "payment-cancelled": "Płatność PayPal została anulowana."
+  },
+  "page": {
+    "title": "Płatność za zamówienie nr :order",
+    "amount": "Kwota do zapłaty",
+    "redirecting": "Za kilka sekund nastąpi przekierowanie do PayPal.",
+    "go-to-paypal": "Przejdź do PayPal",
+    "pay-again": "Zapłać przez PayPal",
+    "smart-button-hint": "Wybierz poniżej sposób płatności PayPal.",
+    "waiting-title": "Czekamy na PayPal",
+    "waiting": "Czekamy, aż PayPal potwierdzi Twoją płatność. Strona odświeża się sama.",
+    "check-again": "Sprawdź ponownie",
+    "continue": "Kontynuuj bez czekania",
+    "unavailable": "PayPal nie może teraz przyjąć tej płatności. Skontaktuj się ze sklepem.",
+    "already-paid": "To zamówienie jest już opłacone.",
+    "processing": "Przetwarzamy płatność…",
+    "declined": "PayPal odrzucił płatność. Wybierz inny sposób płatności w PayPal.",
+    "back-to-shop": "Wróć do sklepu",
+    "noscript": "Ta płatność wymaga JavaScriptu. Włącz go, aby zapłacić przez PayPal."
+  },
+  "comment": {
+    "paid": "Płatność PayPal :transaction otrzymana i zweryfikowana.",
+    "second-payment": "PayPal zgłosił drugą płatność :transaction za już opłacone zamówienie. Zwróć ją w PayPal.",
+    "canceled-paid": "Płatność PayPal :transaction wpłynęła za anulowane zamówienie. Zwróć ją w PayPal lub przywróć zamówienie.",
+    "reversed": "PayPal zgłosił :status dla płatności :transaction. Sprawdź płatność w PayPal.",
+    "pending": "Płatność PayPal :transaction oczekuje (:reason)."
+  },
+  "item": {
+    "order": "Zamówienie nr :order",
+    "shipping": "Dostawa"
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "Pokaż przyciski PayPal przy składaniu zamówienia, aby klienci mogli zapłacić PayPal lub kartą.",
+    "standard-section": "PayPal Standard",
+    "standard-section-info": "Przekieruj klientów do PayPal, aby zapłacili kontem PayPal lub kartą.",
+    "business-account": "Konto biznesowe",
+    "client-id-info": "Identyfikator klienta aplikacji PayPal. Użyj identyfikatora aplikacji piaskownicy, gdy tryb Sandbox jest włączony.",
+    "client-secret-info": "Klucz tajny klienta aplikacji PayPal."
+  }
+}

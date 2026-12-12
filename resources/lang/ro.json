@@ -1,0 +1,25 @@
+{
+  "paypal_standard": {
+    "title": "PayPal Standard",
+    "description": "PayPal Standard"
+  },
+  "paypal_smart_button": {
+    "title": "PayPal",
+    "description": "PayPal"
+  },
+  "errors": {
+    "invalid-configs": "Se pare că există o problemă de configurare cu metoda de plată PayPal. Vă rugăm să contactați proprietarul magazinului pentru asistență.",
+    "payment-not-confirmed": "Nu am putut confirma plata dumneavoastră PayPal, așa că nu a fost plasată nicio comandă. Vă rugăm să încercați din nou.",
+    "something-went-wrong": "Ceva nu a mers bine cu metoda de plată PayPal. Vă rugăm să contactați proprietarul magazinului pentru asistență.",
+    "payment-cancelled": "Plata PayPal a fost anulată."
+  },
+  "admin": {
+    "smart-button-section": "PayPal",
+    "smart-button-section-info": "Afișează butoanele PayPal la finalizarea comenzii pentru ca clienții să plătească cu PayPal sau cu cardul.",
+    "standard-section": "PayPal Standard",
+    "standard-section-info": "Trimite clienții la PayPal pentru a plăti cu contul PayPal sau cu cardul.",
+    "business-account": "Business Account",
+    "client-id-info": "ID-ul de client al aplicației dvs. PayPal. Folosiți-l pe cel al aplicației sandbox cât timp Sandbox este activ.",
+    "client-secret-info": "Secretul de client al aplicației dvs. PayPal."
+  }
+}
