@@ -26,6 +26,7 @@ pub mod standard;
 use laravel::config::{Config, Env};
 use laravel::container::Registrar;
 use laravel::foundation::ServiceProvider;
+use rusty_register::support::core::config as core_config;
 
 pub use config::PaypalConfig;
 pub use method::{Method, PaypalGateway};
@@ -57,6 +58,22 @@ impl ServiceProvider for PaypalServiceProvider {
     /// configuration.
     async fn boot(&self, _app: &laravel::container::Container) -> laravel::Result<()> {
         admin_settings::install();
+
+        let settings = PaypalConfig::current();
+        for (method, title, fallback) in [
+            (Method::Standard, settings.standard_title, "PayPal Standard"),
+            (Method::SmartButton, settings.smart_button_title, "PayPal Smart Button"),
+        ] {
+            let key = format!("payment_methods.{}.title", method.code());
+            if core_config::get(&key).is_none() {
+                let title = title
+                    .as_deref()
+                    .map(str::trim)
+                    .filter(|title| !title.is_empty())
+                    .unwrap_or(fallback);
+                core_config::set(&key, title.into());
+            }
+        }
 
         Ok(())
     }

@@ -55,6 +55,22 @@ async fn offers(app: &Application, currency: &str, expected: &[&str]) -> laravel
 }
 
 #[laravel::test(app = installed)]
+async fn reports_can_name_payments_without_a_stored_title(_app: Application) -> laravel::Result<()> {
+    let core = rusty_register::support::core::load().await?;
+    assert_eq!(
+        rusty_register::payment::display_title(&core, "paypal_standard", None),
+        "PayPal Standard"
+    );
+    assert!(!rusty_register::payment::is_offline("paypal_standard"));
+    assert_eq!(
+        rusty_register::payment::display_title(&core, "paypal_smart_button", None),
+        "PayPal Smart Button"
+    );
+    assert!(!rusty_register::payment::is_offline("paypal_smart_button"));
+    Ok(())
+}
+
+#[laravel::test(app = installed)]
 async fn an_installed_plugin_offers_nothing_until_enabled(app: Application) -> laravel::Result<()> {
     offers(&app, "EUR", &[]).await
 }
